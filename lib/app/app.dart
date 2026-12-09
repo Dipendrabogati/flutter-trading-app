@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../core/storage/key_value_store.dart';
 import '../features/market/application/feed_controller.dart';
 import '../features/market/data/mock_market_feed.dart';
 import '../features/market/data/quote_store.dart';
+import '../features/watchlist/application/watchlist_controller.dart';
+import '../features/watchlist/data/watchlist_repository.dart';
 import 'home_shell.dart';
 import 'theme.dart';
 
 class TradingApp extends StatefulWidget {
-  const TradingApp({super.key, this.feed});
+  const TradingApp({super.key, required this.store, this.feed});
+
+  /// Persistent storage for watchlists, wallet, holdings and orders.
+  final KeyValueStore store;
 
   /// Injectable for tests; defaults to the mock feed.
   final MarketFeed? feed;
@@ -21,6 +27,9 @@ class _TradingAppState extends State<TradingApp> {
   late final MarketFeed _feed = widget.feed ?? MockMarketFeed();
   late final QuoteStore _quotes = QuoteStore(_feed);
   late final FeedController _feedController = FeedController(_feed);
+  late final WatchlistController _watchlists = WatchlistController(
+    WatchlistRepository(widget.store),
+  );
   late final AppLifecycleListener _lifecycle;
 
   @override
@@ -36,6 +45,7 @@ class _TradingAppState extends State<TradingApp> {
   @override
   void dispose() {
     _lifecycle.dispose();
+    _watchlists.dispose();
     _feedController.dispose();
     _quotes.dispose();
     _feed.dispose();
@@ -48,6 +58,7 @@ class _TradingAppState extends State<TradingApp> {
       providers: [
         Provider<QuoteStore>.value(value: _quotes),
         ChangeNotifierProvider<FeedController>.value(value: _feedController),
+        ChangeNotifierProvider<WatchlistController>.value(value: _watchlists),
       ],
       child: MaterialApp(
         title: 'Trading App',

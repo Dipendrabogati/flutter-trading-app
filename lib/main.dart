@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'app/app.dart';
+import 'core/storage/key_value_store.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const TradingApp());
+  final store = await openKeyValueStore();
+  runApp(TradingApp(store: store));
 }

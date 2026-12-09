@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stock_app/app/app.dart';
 import 'package:stock_app/app/theme.dart';
+import 'package:stock_app/core/storage/key_value_store.dart';
 import 'package:stock_app/features/market/domain/stock.dart';
 import 'package:stock_app/features/market/presentation/widgets/quote_tile.dart';
 
@@ -13,7 +14,9 @@ void main() {
   setUp(() => feed = FakeMarketFeed());
 
   Future<void> pumpApp(WidgetTester tester) async {
-    await tester.pumpWidget(TradingApp(feed: feed));
+    await tester.pumpWidget(
+      TradingApp(store: InMemoryKeyValueStore(), feed: feed),
+    );
     await tester.pump();
   }
 
