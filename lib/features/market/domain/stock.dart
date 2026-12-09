@@ -50,7 +50,11 @@ final List<Stock> kStocks = List.unmodifiable([
     name: 'State Bank of India',
     referencePrice: Money.parse('857.25'),
   ),
-  Stock(symbol: 'ITC', name: 'ITC', referencePrice: Money.parse('412.85')),
+  Stock(
+    symbol: 'ITC',
+    name: 'ITC Limited',
+    referencePrice: Money.parse('412.85'),
+  ),
   Stock(
     symbol: 'LT',
     name: 'Larsen & Toubro',
