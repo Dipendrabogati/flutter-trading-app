@@ -5,6 +5,8 @@ import '../core/storage/key_value_store.dart';
 import '../features/market/application/feed_controller.dart';
 import '../features/market/data/mock_market_feed.dart';
 import '../features/market/data/quote_store.dart';
+import '../features/trading/application/portfolio_controller.dart';
+import '../features/trading/data/portfolio_repository.dart';
 import '../features/watchlist/application/watchlist_controller.dart';
 import '../features/watchlist/data/watchlist_repository.dart';
 import 'home_shell.dart';
@@ -30,6 +32,10 @@ class _TradingAppState extends State<TradingApp> {
   late final WatchlistController _watchlists = WatchlistController(
     WatchlistRepository(widget.store),
   );
+  late final PortfolioController _portfolio = PortfolioController(
+    PortfolioRepository(widget.store),
+    _quotes,
+  );
   late final AppLifecycleListener _lifecycle;
 
   @override
@@ -45,6 +51,7 @@ class _TradingAppState extends State<TradingApp> {
   @override
   void dispose() {
     _lifecycle.dispose();
+    _portfolio.dispose();
     _watchlists.dispose();
     _feedController.dispose();
     _quotes.dispose();
@@ -59,6 +66,7 @@ class _TradingAppState extends State<TradingApp> {
         Provider<QuoteStore>.value(value: _quotes),
         ChangeNotifierProvider<FeedController>.value(value: _feedController),
         ChangeNotifierProvider<WatchlistController>.value(value: _watchlists),
+        ChangeNotifierProvider<PortfolioController>.value(value: _portfolio),
       ],
       child: MaterialApp(
         title: 'Trading App',
