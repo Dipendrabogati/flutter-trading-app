@@ -25,10 +25,7 @@ class _HomeShellState extends State<HomeShell> {
       selectedIcon: Icon(Icons.bookmark),
       label: 'Watchlist',
     ),
-    NavigationDestination(
-      icon: Icon(Icons.show_chart),
-      label: 'Markets',
-    ),
+    NavigationDestination(icon: Icon(Icons.show_chart), label: 'Markets'),
     NavigationDestination(
       icon: Icon(Icons.work_outline),
       selectedIcon: Icon(Icons.work),

@@ -9,7 +9,10 @@ class OrdersScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Orders')),
-      body: const EmptyState(icon: Icons.receipt_long_outlined, title: 'Coming soon'),
+      body: const EmptyState(
+        icon: Icons.receipt_long_outlined,
+        title: 'Coming soon',
+      ),
     );
   }
 }

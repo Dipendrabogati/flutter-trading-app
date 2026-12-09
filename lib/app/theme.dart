@@ -7,10 +7,10 @@ abstract final class AppColors {
   static const neutral = Color(0xFF9E9E9E);
 
   static Color forSign(int sign) => switch (sign) {
-        > 0 => gain,
-        < 0 => loss,
-        _ => neutral,
-      };
+    > 0 => gain,
+    < 0 => loss,
+    _ => neutral,
+  };
 }
 
 abstract final class AppTheme {
@@ -44,10 +44,8 @@ abstract final class NumberStyles {
   static const _tabular = [FontFeature.tabularFigures()];
 
   static TextStyle primary(BuildContext context) =>
-      Theme.of(context).textTheme.bodyLarge!.copyWith(
-            fontFeatures: _tabular,
-            fontWeight: FontWeight.w600,
-          );
+      Theme.of(context).textTheme.bodyLarge!
+          .copyWith(fontFeatures: _tabular, fontWeight: FontWeight.w600);
 
   static TextStyle secondary(BuildContext context) =>
       Theme.of(context).textTheme.bodySmall!.copyWith(fontFeatures: _tabular);

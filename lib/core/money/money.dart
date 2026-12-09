@@ -59,9 +59,8 @@ class Money implements Comparable<Money> {
 
   /// Returns `this × numerator ÷ denominator`, rounded to the nearest paisa.
   /// Multiplies first so no precision is lost before the single rounding.
-  Money scale(int numerator, int denominator) => Money.fromPaise(
-        divRoundHalfAwayFromZero(paise * numerator, denominator),
-      );
+  Money scale(int numerator, int denominator) =>
+      Money.fromPaise(divRoundHalfAwayFromZero(paise * numerator, denominator));
 
   /// Formats with the rupee symbol and Indian digit grouping,
   /// e.g. `₹12,34,567.89`. With [showPlus], positive values get a `+`.

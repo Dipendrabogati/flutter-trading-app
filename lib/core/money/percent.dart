@@ -24,7 +24,9 @@ class Percent implements Comparable<Percent> {
 
   /// e.g. `+1.25%`, `-0.40%`, `0.00%`.
   String format({bool showPlus = true}) {
-    final sign = basisPoints < 0 ? '-' : (showPlus && basisPoints > 0 ? '+' : '');
+    final sign = basisPoints < 0
+        ? '-'
+        : (showPlus && basisPoints > 0 ? '+' : '');
     final absolute = basisPoints.abs();
     final fraction = (absolute % 100).toString().padLeft(2, '0');
     return '$sign${absolute ~/ 100}.$fraction%';
