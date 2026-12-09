@@ -6,7 +6,7 @@ import 'package:stock_app/core/storage/key_value_store.dart';
 import 'package:stock_app/features/market/domain/stock.dart';
 import 'package:stock_app/features/market/presentation/widgets/quote_tile.dart';
 
-import 'helpers/fake_market_feed.dart';
+import '../../helpers/fake_market_feed.dart';
 
 void main() {
   late FakeMarketFeed feed;

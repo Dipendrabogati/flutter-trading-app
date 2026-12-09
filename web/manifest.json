@@ -1,6 +1,6 @@
 {
-    "name": "stock_app",
-    "short_name": "stock_app",
+    "name": "Trading App",
+    "short_name": "Trading App",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
