@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../../core/widgets/empty_state.dart';
 import '../../market/presentation/widgets/quote_tile.dart';
+import '../../trading/presentation/order_ticket_screen.dart';
 import '../application/watchlist_controller.dart';
 import '../domain/watchlist.dart';
 import 'widgets/stock_picker_sheet.dart';
@@ -11,10 +12,7 @@ import 'widgets/watchlist_dialogs.dart';
 /// Multiple watchlists shown as chips; the selected one is a reorderable,
 /// swipe-to-remove list of live quotes.
 class WatchlistScreen extends StatelessWidget {
-  const WatchlistScreen({super.key, this.onOpenTicket});
-
-  /// Called when a row is tapped; opens the Buy/Sell ticket.
-  final void Function(BuildContext context, String symbol)? onOpenTicket;
+  const WatchlistScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +64,6 @@ class WatchlistScreen extends StatelessWidget {
           // between watchlists.
           key: ValueKey(selected.id),
           list: selected,
-          onOpenTicket: onOpenTicket,
         ),
       },
     );
@@ -189,10 +186,9 @@ class _WatchlistMenu extends StatelessWidget {
 }
 
 class _WatchlistBody extends StatelessWidget {
-  const _WatchlistBody({super.key, required this.list, this.onOpenTicket});
+  const _WatchlistBody({super.key, required this.list});
 
   final Watchlist list;
-  final void Function(BuildContext context, String symbol)? onOpenTicket;
 
   @override
   Widget build(BuildContext context) {
@@ -219,9 +215,7 @@ class _WatchlistBody extends StatelessWidget {
               QuoteTile(
                 key: ValueKey(symbol),
                 symbol: symbol,
-                onTap: onOpenTicket == null
-                    ? null
-                    : () => onOpenTicket!(context, symbol),
+                onTap: () => openOrderTicket(context, symbol),
                 trailing: ReorderableDragStartListener(
                   index: index,
                   child: const Padding(

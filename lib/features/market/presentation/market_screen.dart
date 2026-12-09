@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../trading/presentation/order_ticket_screen.dart';
 import '../application/feed_controller.dart';
 import '../domain/stock.dart';
 import 'widgets/feed_settings_sheet.dart';
@@ -29,7 +30,11 @@ class MarketScreen extends StatelessWidget {
         separatorBuilder: (_, _) => const Divider(),
         itemBuilder: (context, i) {
           final symbol = kStocks[i].symbol;
-          return QuoteTile(key: ValueKey(symbol), symbol: symbol);
+          return QuoteTile(
+            key: ValueKey(symbol),
+            symbol: symbol,
+            onTap: () => openOrderTicket(context, symbol),
+          );
         },
       ),
     );

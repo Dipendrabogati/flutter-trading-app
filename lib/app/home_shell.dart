@@ -1,23 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../features/holdings/presentation/holdings_screen.dart';
 import '../features/market/presentation/market_screen.dart';
 import '../features/trading/presentation/orders_screen.dart';
 import '../features/watchlist/presentation/watchlist_screen.dart';
+import 'navigation.dart';
 
 /// Root scaffold with bottom navigation between the main sections.
 ///
 /// [IndexedStack] keeps each tab's state (scroll position, selected
-/// watchlist) alive while the user switches tabs.
-class HomeShell extends StatefulWidget {
+/// watchlist) alive while the user switches tabs. Live rows on hidden tabs
+/// stay subscribed, so a tab is never stale when the user returns.
+class HomeShell extends StatelessWidget {
   const HomeShell({super.key});
-
-  @override
-  State<HomeShell> createState() => _HomeShellState();
-}
-
-class _HomeShellState extends State<HomeShell> {
-  int _index = 0;
 
   static const _destinations = [
     NavigationDestination(
@@ -40,9 +36,11 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   Widget build(BuildContext context) {
+    final navigator = context.watch<TabNavigator>();
+    final index = navigator.value.index;
     return Scaffold(
       body: IndexedStack(
-        index: _index,
+        index: index,
         children: const [
           WatchlistScreen(),
           MarketScreen(),
@@ -51,8 +49,8 @@ class _HomeShellState extends State<HomeShell> {
         ],
       ),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
+        selectedIndex: index,
+        onDestinationSelected: (i) => navigator.go(AppTab.values[i]),
         destinations: _destinations,
       ),
     );

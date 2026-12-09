@@ -10,6 +10,7 @@ import '../features/trading/data/portfolio_repository.dart';
 import '../features/watchlist/application/watchlist_controller.dart';
 import '../features/watchlist/data/watchlist_repository.dart';
 import 'home_shell.dart';
+import 'navigation.dart';
 import 'theme.dart';
 
 class TradingApp extends StatefulWidget {
@@ -36,6 +37,7 @@ class _TradingAppState extends State<TradingApp> {
     PortfolioRepository(widget.store),
     _quotes,
   );
+  final TabNavigator _tabs = TabNavigator();
   late final AppLifecycleListener _lifecycle;
 
   @override
@@ -51,6 +53,7 @@ class _TradingAppState extends State<TradingApp> {
   @override
   void dispose() {
     _lifecycle.dispose();
+    _tabs.dispose();
     _portfolio.dispose();
     _watchlists.dispose();
     _feedController.dispose();
@@ -67,6 +70,7 @@ class _TradingAppState extends State<TradingApp> {
         ChangeNotifierProvider<FeedController>.value(value: _feedController),
         ChangeNotifierProvider<WatchlistController>.value(value: _watchlists),
         ChangeNotifierProvider<PortfolioController>.value(value: _portfolio),
+        ChangeNotifierProvider<TabNavigator>.value(value: _tabs),
       ],
       child: MaterialApp(
         title: 'Trading App',
